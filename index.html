@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antonio Saracino, Out of Home advertising da Milano a Dubai</title>
+<meta name="description" content="Concept di restyling del sito di Antonio Saracino: 25 anni di Out of Home per i grandi brand, dalla Metro M5 di Milano al progetto Dubai 2031.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9e7e2;--ink:#1c1c1a;--soft:#6b6964;--line:rgba(28,28,26,.18);--lilac:#7f62b8;--serif:'Newsreader',Georgia,serif;--sans:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body.locked{overflow:hidden;height:100vh}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block;max-width:100%}
+::selection{background:var(--ink);color:var(--bg)}
+
+/* tele 3D */
+.plaster-canvas,.train-canvas{position:fixed;inset:0;width:100vw;height:100vh;display:block}
+.plaster-canvas{z-index:0}
+.train-canvas{z-index:1}
+.white{position:fixed;inset:0;background:#f4f2ee;z-index:2;opacity:0;pointer-events:none}
+main{position:relative;z-index:3}
+
+/* ingresso, come quello di Unseen */
+.enter{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.en-mark{font-family:var(--serif);font-weight:300;font-size:clamp(64px,9vw,128px);line-height:1;height:1.05em;overflow:hidden;position:relative;width:2em}
+.en-mark span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.en-mark i{font-style:italic}
+.en-name{margin-top:22px;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+.en-sub{margin-top:10px;font-family:var(--serif);font-size:19px;line-height:1.3;color:var(--soft);max-width:30ch}
+.en-actions{margin-top:34px;display:flex;flex-direction:column;align-items:center;gap:22px;opacity:0;visibility:hidden}
+.en-mute{font-size:11px;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid currentColor;padding-bottom:2px}
+.en-count{position:absolute;left:28px;bottom:24px;font-size:12px;color:var(--soft);font-variant-numeric:tabular-nums}
+.en-note{position:absolute;right:28px;bottom:24px;font-size:12px;color:var(--soft)}
+
+/* bottone elastico */
+.btn{position:relative;display:inline-flex;align-items:center;gap:12px;padding:15px 28px 15px 30px;border:1px solid var(--ink);border-radius:60px;font-size:14px;letter-spacing:.01em;background:transparent;overflow:hidden;isolation:isolate}
+.btn::before{content:"";position:absolute;inset:0;background:var(--ink);border-radius:inherit;transform:scale(0,0);transition:transform .7s cubic-bezier(.34,1.56,.64,1);z-index:-1}
+.btn:hover{color:var(--bg)}
+.btn:hover::before{transform:scale(1,1)}
+.btn svg{width:14px;height:14px;transition:transform .6s cubic-bezier(.34,1.56,.64,1)}
+.btn:hover svg{transform:translateX(4px)}
+.btn span{display:inline-block}
+
+/* testata e comandi fissi */
+.hd{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:flex-start;padding:24px 28px;pointer-events:none;opacity:0}
+.hd>*{pointer-events:auto}
+.logo{font-family:var(--serif);font-size:21px;line-height:1;letter-spacing:-.01em}
+.logo small{display:block;font-family:var(--sans);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);margin-top:6px}
+.menu-btn{font-size:14px;padding:6px 0}
+.hud{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:space-between;align-items:flex-end;padding:22px 28px;pointer-events:none;opacity:0}
+.hud>*{pointer-events:auto}
+.scrollhint{font-size:13px;display:flex;align-items:center;gap:10px}
+.scrollhint svg{width:10px;height:14px}
+.snd{display:flex;align-items:center;gap:10px;font-size:13px}
+.snd svg{width:26px;height:14px;overflow:visible}
+.snd path{fill:none;stroke:currentColor;stroke-width:1.2}
+.badge{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:21;font-size:11px;letter-spacing:.02em;background:var(--ink);color:var(--bg);padding:7px 14px;border-radius:30px;white-space:nowrap}
+
+/* menu a tutto schermo */
+.menu{position:fixed;inset:0;z-index:30;background:var(--bg);display:flex;flex-direction:column;justify-content:center;padding:0 7vw;clip-path:inset(0 0 100% 0);pointer-events:none}
+.menu.open{pointer-events:auto}
+.menu ul{list-style:none}
+.menu li{overflow:hidden}
+.menu a{display:inline-block;font-family:var(--serif);font-weight:300;font-size:clamp(40px,6.4vw,104px);line-height:1.04;letter-spacing:-.02em;transition:transform .8s cubic-bezier(.34,1.56,.64,1)}
+.menu a:hover{transform:translateX(18px)}
+.menu a i{font-style:italic}
+.menu-foot{position:absolute;left:7vw;right:7vw;bottom:30px;display:flex;justify-content:space-between;font-size:13px;color:var(--soft)}
+.menu-close{position:absolute;top:24px;right:28px;font-size:14px}
+
+/* HERO nel vagone */
+.hero{height:100vh;position:relative}
+.hero-copy{position:absolute;left:0;right:0;top:50%;transform:translateY(-54%);text-align:center;padding:0 6vw;visibility:hidden}
+/* alone di luce morbido dietro al titolo: stacca le lettere dai pali gialli senza riquadri */
+.hero-copy::before{content:"";position:absolute;left:50%;top:50%;width:min(1100px,96vw);height:120%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(246,244,240,.78),rgba(246,244,240,.45) 55%,rgba(246,244,240,0));filter:blur(8px);z-index:-1;pointer-events:none}
+.eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:22px;color:#3b3a37}
+.h1{font-family:var(--serif);font-weight:300;font-size:clamp(42px,6.3vw,118px);line-height:.98;letter-spacing:-.025em;max-width:13.5ch;margin:0 auto}
+.h1 em{font-style:italic}
+.hero .btn{margin-top:34px;background:rgba(233,231,226,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.wrapcap{position:absolute;left:28px;bottom:80px;max-width:420px;opacity:0}
+.wrapcap small{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:8px;color:#3b3a37}
+.wrapcap p{font-family:var(--serif);font-size:clamp(24px,2.3vw,36px);line-height:1.08;letter-spacing:-.01em;background:rgba(244,242,238,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:14px 18px;border-radius:4px}
+
+/* sezioni sul muro di gesso */
+.sec{position:relative;padding:22vh 7vw}
+.label{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);margin-bottom:26px;display:block}
+.big{font-family:var(--serif);font-weight:300;font-size:clamp(34px,4.6vw,80px);line-height:1.03;letter-spacing:-.022em}
+.big em{font-style:italic}
+.mid{font-family:var(--serif);font-weight:300;font-size:clamp(24px,2.5vw,40px);line-height:1.16;letter-spacing:-.012em}
+.body{font-size:16px;line-height:1.6;max-width:46ch;color:#2c2b28}
+.manifesto{padding-top:34vh;min-height:120vh}
+.manifesto .big{max-width:17ch}
+.manifesto .big .w{display:inline-block}
+.manifesto .sign{margin-top:40px;display:flex;gap:40px;align-items:flex-start}
+.numbers{display:grid;grid-template-columns:repeat(4,1fr);gap:4vw;padding-top:6vh}
+.num b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(56px,7.2vw,132px);line-height:.9;letter-spacing:-.04em}
+.num span{display:block;margin-top:14px;font-size:14px;line-height:1.45;color:#3c3b37;max-width:22ch}
+.about{text-align:center}
+.about .mid{max-width:30ch;margin:0 auto}
+.about .facts{margin:9vh auto 0;display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:4vw;max-width:1100px;text-align:left;align-items:start}
+.about figure{overflow:hidden;border-radius:3px;aspect-ratio:3/4}
+.about figure img{width:100%;height:125%;object-fit:cover}
+.about dl{display:grid;gap:22px}
+.about dt{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:4px}
+.about dd{font-family:var(--serif);font-size:21px;line-height:1.25}
+
+.cases-head{max-width:20ch}
+.case{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center;margin-top:20vh}
+.case:nth-child(even) .case-img{order:2}
+.case-img{overflow:hidden;border-radius:3px;aspect-ratio:4/3;clip-path:inset(12% 12% 12% 12%)}
+.case-img img{width:100%;height:118%;object-fit:cover;transform-origin:50% 50%}
+.case-txt{max-width:440px}
+.case-txt .mid{margin-bottom:22px}
+.case-tag{display:flex;gap:26px;font-size:13px;color:var(--soft)}
+.case-tag b{font-weight:500;color:var(--ink);border-bottom:1px solid var(--ink)}
+
+.services .list{margin-top:10vh;border-top:1px solid var(--line)}
+.srv{display:grid;grid-template-columns:1.1fr 1fr;gap:4vw;padding:42px 0;border-bottom:1px solid var(--line);align-items:start;cursor:default}
+.srv h3{font-family:var(--serif);font-weight:300;font-size:clamp(28px,3.3vw,56px);line-height:1;letter-spacing:-.02em;transition:transform .9s cubic-bezier(.34,1.56,.64,1)}
+.srv:hover h3{transform:translateX(16px)}
+.srv h3 sup{font-family:var(--sans);font-size:11px;letter-spacing:.12em;text-transform:uppercase;vertical-align:top;margin-left:10px;color:var(--lilac)}
+.srv p{font-size:15px;line-height:1.6;color:#33322e;max-width:52ch}
+.peek{position:fixed;left:0;top:0;width:300px;aspect-ratio:4/3;z-index:15;pointer-events:none;overflow:hidden;border-radius:3px;opacity:0;transform:scale(.6)}
+.peek img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;opacity:0}
+
+.dubai .big{font-size:clamp(46px,8vw,150px);line-height:.92;letter-spacing:-.035em}
+.dubai-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:5vw;margin-top:10vh;align-items:start}
+.dubai figure{overflow:hidden;border-radius:3px}
+.dubai figure img{width:100%;height:115%;object-fit:cover}
+.dubai .f1{aspect-ratio:16/10}
+.dubai .f2{aspect-ratio:4/3;width:72%;margin:9vh 0 0 auto}
+.dnums{display:grid;grid-template-columns:repeat(4,1fr);gap:3vw;margin-top:14vh}
+.dnums b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(40px,4.6vw,80px);line-height:.95;letter-spacing:-.03em}
+.dnums span{display:block;margin-top:10px;font-size:13px;color:#3c3b37}
+.pillars{display:grid;grid-template-columns:repeat(2,1fr);gap:7vh 5vw;margin-top:16vh;max-width:1100px}
+.pillars h4{font-family:var(--serif);font-weight:400;font-style:italic;font-size:26px;margin-bottom:10px}
+.pillars p{font-size:15px;color:#33322e;max-width:44ch}
+
+.beyond-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3vw;margin-top:10vh}
+.bcard figure{overflow:hidden;border-radius:3px;aspect-ratio:4/5;margin-bottom:24px}
+.bcard figure img{width:100%;height:115%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.bcard:hover figure img{transform:scale(1.05)}
+.bcard small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.bcard h3{font-family:var(--serif);font-weight:300;font-size:30px;line-height:1.08;margin:8px 0 12px}
+.bcard p{font-size:14.5px;color:#33322e}
+
+.contact{text-align:center;padding-bottom:16vh}
+.contact .big{max-width:18ch;margin:0 auto;font-size:clamp(40px,6vw,108px)}
+.contact .body{margin:34px auto 0}
+.contact .btn{margin-top:40px}
+.contact .mail{display:block;margin-top:26px;font-family:var(--serif);font-size:24px}
+.ft{display:grid;grid-template-columns:repeat(4,1fr);gap:3vw;padding:40px 7vw 80px;border-top:1px solid var(--line);font-size:13px;color:#3c3b37}
+.ft b{display:block;font-weight:500;color:var(--ink);margin-bottom:6px}
+
+/* righe per le rivelazioni */
+.ln{overflow:hidden;padding-bottom:.06em}
+
+@media (max-width:760px){
+  .hd{padding:18px}.hud{padding:16px 18px}.badge{bottom:56px;font-size:10px}
+  .hero-copy{transform:translateY(-58%)}
+  .wrapcap{left:18px;right:18px;bottom:110px}
+  .sec{padding:16vh 6vw}
+  .numbers{grid-template-columns:1fr 1fr;gap:9vw 6vw}
+  .about .facts{grid-template-columns:1fr;gap:8vh}
+  .case{grid-template-columns:1fr;margin-top:14vh;gap:28px}
+  .case:nth-child(even) .case-img{order:0}
+  .srv{grid-template-columns:1fr;gap:14px;padding:30px 0}
+  .peek{display:none}
+  .dubai-grid{grid-template-columns:1fr}
+  .dubai .f2{width:85%}
+  .dnums{grid-template-columns:1fr 1fr;gap:8vw}
+  .pillars{grid-template-columns:1fr}
+  .beyond-grid{grid-template-columns:1fr;gap:8vh}
+  .ft{grid-template-columns:1fr 1fr;gap:28px}
+  .en-count,.en-note{bottom:18px}.en-count{left:18px}.en-note{right:18px}
+}
+</style>
+</head>
+<body class="locked">
+
+<div class="enter" role="dialog" aria-label="Ingresso">
+  <div class="en-mark" aria-hidden="true"></div>
+  <p class="en-name">Antonio Saracino</p>
+  <p class="en-sub">Out of Home advertising, da Milano a Dubai.</p>
+  <div class="en-actions">
+    <button class="btn mag en-go" type="button"><span>Entra nel vagone</span><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M7.5 2.5 12 7l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button>
+    <button class="en-mute" type="button">Entra senza audio</button>
+  </div>
+  <div class="en-count" aria-hidden="true">0</div>
+  <div class="en-note">Esperienza con audio</div>
+</div>
+
+<canvas class="plaster-canvas" aria-hidden="true"></canvas>
+<canvas class="train-canvas" aria-hidden="true"></canvas>
+<div class="white" aria-hidden="true"></div>
+
+<header class="hd">
+  <a href="#top" class="logo" data-go="#top">Antonio Saracino<small>Out of Home, Milano e Dubai</small></a>
+  <button class="menu-btn" type="button" aria-expanded="false">Menu</button>
+</header>
+
+<nav class="menu" aria-label="Menu">
+  <button class="menu-close" type="button">Chiudi</button>
+  <ul>
+    <li><a href="#chi-sono" data-go="#chi-sono">Chi sono</a></li>
+    <li><a href="#casi" data-go="#casi"><i>Casi</i></a></li>
+    <li><a href="#cosa-faccio" data-go="#cosa-faccio">Cosa faccio</a></li>
+    <li><a href="#dubai" data-go="#dubai">Dubai 2031</a></li>
+    <li><a href="#oltre" data-go="#oltre">Oltre l'OOH</a></li>
+    <li><a href="#parliamone" data-go="#parliamone"><i>Parliamone</i></a></li>
+  </ul>
+  <div class="menu-foot"><span>EB Vision srl, Milano</span><a href="mailto:info@antoniosaracino.com">info@antoniosaracino.com</a></div>
+</nav>
+
+<div class="hud">
+  <div class="scrollhint"><svg viewBox="0 0 10 14" aria-hidden="true"><path d="M5 0v12M1 8.5 5 12.5 9 8.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>Scorri</div>
+  <button class="snd" type="button" aria-pressed="false"><span class="snd-t">Audio spento</span><svg viewBox="0 0 26 14" aria-hidden="true"><path class="wave" d="M0 7 H26"/></svg></button>
+</div>
+
+<main id="top">
+  <section class="hero" aria-label="Introduzione">
+    <div class="hero-copy">
+      <p class="eyebrow">Out of Home Advertising da 25 anni</p>
+      <h1 class="h1">Trasformo treni, stazioni e città in <em>territori di marca.</em></h1>
+      <a class="btn mag" href="#parliamone" data-go="#parliamone"><span>Parliamo della tua campagna</span><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M7.5 2.5 12 7l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+    </div>
+    <div class="wrapcap" data-i="0"><small>Sport, Nazionale Italiana</small><p>FIGC: un treno trasformato in campo da calcio.</p></div>
+    <div class="wrapcap" data-i="1"><small>Stagione, Estate</small><p>Un vagone trasformato in spiaggia: cielo, sabbia, mare.</p></div>
+    <div class="wrapcap" data-i="2"><small>Stagione, Primavera in fiore</small><p>Un vagone che porta sottoterra il giardino in fiore.</p></div>
+  </section>
+
+  <section class="sec manifesto" aria-label="Manifesto">
+    <span class="label">Out of Home</span>
+    <p class="big split-words">La pubblicità che non puoi chiudere, scrollare o saltare. Quella che entra nelle <em>giornate vere</em> delle persone.</p>
+    <div class="numbers">
+      <div class="num"><b data-count="25" data-suffix="+">25+</b><span>anni nell'Out of Home italiano e internazionale</span></div>
+      <div class="num"><b data-count="4" data-suffix="M+">4M+</b><span>passeggeri al mese sulla rete M5 di Milano</span></div>
+      <div class="num"><b data-count="18">18</b><span>treni e 2 stazioni vestiti per Milano Cortina 2026</span></div>
+      <div class="num"><b data-count="2031" data-from="2000">2031</b><span>l'orizzonte del progetto internazionale a Dubai</span></div>
+    </div>
+  </section>
+
+  <section class="sec about" id="chi-sono" aria-label="Chi sono">
+    <span class="label">Chi sono</span>
+    <p class="mid split-lines">Mi chiamo Antonio Saracino. Da venticinque anni accompagno i grandi brand dove le persone vivono davvero la città: dai treni rivestiti della Metro M5 alle stazioni di Garibaldi e San Siro, fino alla metropolitana di Dubai.</p>
+    <div class="facts">
+      <figure class="par"><img src="media/portrait-antonio.jpg" alt="Antonio Saracino durante un intervento" loading="lazy"></figure>
+      <dl>
+        <div><dt>Esperienza</dt><dd>25 anni e più</dd></div>
+        <div><dt>Sede operativa</dt><dd>Milano, Via Castel Morrone 2</dd></div>
+        <div><dt>Struttura</dt><dd>EB Vision srl, Everbright Holding</dd></div>
+        <div><dt>Focus geografico</dt><dd>Italia ed Emirati Arabi Uniti</dd></div>
+      </dl>
+      <dl>
+        <div><dt>Verticali</dt><dd>OOH, Transit, Special</dd></div>
+        <div><dt>Riconoscimenti</dt><dd>Premio America Innovazione 2024</dd></div>
+        <div><dt>Partner strategico M5</dt><dd>PK, Decorazionetreni</dd></div>
+        <div><dt>Lingue</dt><dd>Italiano e inglese</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="sec cases" id="casi" aria-label="Casi">
+    <span class="label">Casi</span>
+    <h2 class="big cases-head split-lines">Treni e stazioni che diventano <em>un'altra cosa.</em></h2>
+    <div class="case-list">
+      <article class="case"><figure class="case-img"><img src="media/cortina-garibaldi-turnstiles.jpg" alt="I tornelli di Garibaldi FS vestiti per Milano Cortina 2026" loading="lazy"></figure>
+        <div class="case-txt"><p class="mid">Per i Giochi Invernali la linea M5 è diventata l'asse che collega il Villaggio Olimpico, San Siro e Garibaldi.</p><div class="case-tag"><b>Milano Cortina 2026</b><span>Garibaldi FS</span></div></div></article>
+      <article class="case"><figure class="case-img"><img src="media/italia-figc.jpg" alt="Vagone della M5 con il pavimento a campo da calcio per la FIGC" loading="lazy"></figure>
+        <div class="case-txt"><p class="mid">Un treno trasformato in campo da calcio, per la Nazionale Italiana.</p><div class="case-tag"><b>FIGC</b><span>Sport</span></div></div></article>
+      <article class="case"><figure class="case-img"><img src="media/treno-estate-mare.jpg" alt="Vagone trasformato in spiaggia" loading="lazy"></figure>
+        <div class="case-txt"><p class="mid">Un vagone trasformato in spiaggia: cielo, sabbia, mare. Sottoterra, a Milano.</p><div class="case-tag"><b>Estate</b><span>Stagione</span></div></div></article>
+      <article class="case"><figure class="case-img"><img src="media/treno-quattro-stagioni.jpg" alt="Vagone vestito da giardino in fiore" loading="lazy"></figure>
+        <div class="case-txt"><p class="mid">Un vagone che porta sottoterra il giardino in fiore.</p><div class="case-tag"><b>Primavera in fiore</b><span>Stagione</span></div></div></article>
+      <article class="case"><figure class="case-img"><img src="media/this-is-ischia.jpg" alt="Vagone vestito per la campagna This is Ischia" loading="lazy"></figure>
+        <div class="case-txt"><p class="mid">Un'isola che viaggia sottoterra.</p><div class="case-tag"><b>#ThisIsIschia</b><span>Turismo</span></div></div></article>
+      <article class="case"><figure class="case-img"><img src="media/sansiro-red-bull.jpg" alt="Stazione San Siro Stadio vestita per Red Bull" loading="lazy"></figure>
+        <div class="case-txt"><p class="mid">San Siro Stadio vestita per intero: pre-filtraggio, mezzanino, banchina.</p><div class="case-tag"><b>Red Bull, Zero Scuse</b><span>Station domination</span></div></div></article>
+      <article class="case"><figure class="case-img"><img src="media/avatar-movie.jpg" alt="Vagone trasformato in Pandora per Avatar" loading="lazy"></figure>
+        <div class="case-txt"><p class="mid">Un vagone trasformato in Pandora.</p><div class="case-tag"><b>Avatar, La Via dell'Acqua</b><span>Cinema</span></div></div></article>
+      <article class="case"><figure class="case-img"><img src="media/m5-radio-deejay.jpg" alt="Banchina della M5 vestita per Radio Deejay" loading="lazy"></figure>
+        <div class="case-txt"><p class="mid">Deejay Ten, una stazione intera per un solo brand.</p><div class="case-tag"><b>Radio Deejay</b><span>Station domination, 2024</span></div></div></article>
+    </div>
+  </section>
+
+  <section class="sec services" id="cosa-faccio" aria-label="Cosa faccio">
+    <span class="label">Cosa faccio</span>
+    <h2 class="big split-lines">Quattro modi in cui posso aiutare <em>il tuo brand.</em></h2>
+    <p class="body" style="margin-top:28px">Non vendo spazi a metro quadro. Costruisco percorsi di marca dove le persone si muovono, con un solo punto di contatto dalla strategia alla produzione finale.</p>
+    <div class="list">
+      <div class="srv" data-peek="0"><h3>Pianificazione OOH premium</h3><p>Selezione e acquisto dei formati più adatti al tuo obiettivo: 6×3, impianti urbani, transit, station domination. Piani che hanno una logica, non solo un GRP.</p></div>
+      <div class="srv" data-peek="1"><h3>Campagne speciali e immersive</h3><p>Quando il messaggio merita di diventare esperienza: treni della M5 rivestiti per intero, Garibaldi FS e San Siro Stadio, formati su misura con PK, Decorazionetreni.</p></div>
+      <div class="srv" data-peek="2"><h3>OOH internazionale<sup>Nuovo</sup></h3><p>Il modello immersivo costruito a Milano portato sui mercati internazionali. Il progetto pilota è la metropolitana di Dubai, per la visione We the UAE 2031.</p></div>
+      <div class="srv" data-peek="3"><h3>Brand storytelling integrato</h3><p>Per chi vuole più di una campagna: una narrazione che attraversa OOH, digital, evento e stampa. Coerente, riconoscibile, memorabile.</p></div>
+    </div>
+  </section>
+
+  <section class="sec dubai" id="dubai" aria-label="Dubai 2031">
+    <span class="label">Progetto in evidenza, dal 2026 al 2031</span>
+    <h2 class="big split-lines">Dubai: <em>From Canvas</em> to Nation.</h2>
+    <div class="dubai-grid">
+      <div>
+        <figure class="f1 par"><img src="media/hero-dubai.jpg" alt="La metropolitana di Dubai davanti al Museum of the Future" loading="lazy"></figure>
+        <figure class="f2 par"><img src="media/dubai-train-interior.jpg" alt="Interno di un treno della metro di Dubai" loading="lazy"></figure>
+      </div>
+      <div>
+        <p class="mid split-lines">La metropolitana di Dubai trasporta 2,2 milioni di persone al giorno.</p>
+        <p class="body" style="margin-top:26px">Insieme al partner italiano PK, Decorazionetreni, abbiamo costruito una proposta riservata al Ruler of Dubai e alla RTA: portare in Medio Oriente il modello di immersione totale sperimentato sulla Metro M5 di Milano, al servizio della visione nazionale We the UAE 2031.</p>
+      </div>
+    </div>
+    <div class="dnums">
+      <div><b>294M</b><span>passeggeri all'anno, 2025</span></div>
+      <div><b>125</b><span>treni su due linee</span></div>
+      <div><b>25 min</b><span>tempo medio di viaggio</span></div>
+      <div><b>90 gg</b><span>dalla stretta di mano al primo viaggio</span></div>
+    </div>
+    <div class="pillars">
+      <div><h4>Forward Society</h4><p>Identità nazionale, patrimonio, valori umani, intrecciati nel viaggio quotidiano di milioni di persone.</p></div>
+      <div><h4>Forward Economy</h4><p>Una superficie di prestigio nazionale concessa ai brand migliori al mondo, alle condizioni degli Emirati.</p></div>
+      <div><h4>Forward Diplomacy</h4><p>Un messaggio di benvenuto che inizia non al controllo passaporti, ma sulla banchina della metro.</p></div>
+      <div><h4>Forward Ecosystem</h4><p>Vinili e inchiostri progettati per il calore del deserto, rimovibili senza traccia.</p></div>
+    </div>
+  </section>
+
+  <section class="sec beyond" id="oltre" aria-label="Oltre l'OOH">
+    <span class="label">Oltre l'OOH</span>
+    <h2 class="big split-lines">La pubblicità è il mestiere. <em>Il resto è chi sono.</em></h2>
+    <div class="beyond-grid">
+      <article class="bcard"><figure><img src="media/book-24-domande.jpg" alt="Il libro 24 domande per agire" loading="lazy"></figure><small>Libro, 2023</small><h3>24 domande per agire</h3><p>Nato da decine di colloqui con imprenditori e manager: 24 domande per disinnescare la paralisi decisionale e tornare a fare.</p></article>
+      <article class="bcard"><figure><img src="media/unglover-stage.jpg" alt="Antonio Saracino sul palco di Unglover" loading="lazy"></figure><small>Startup, Premio America Innovazione 2024</small><h3>Unglover</h3><p>Startup innovativa premiata a Roma, alla Camera dei Deputati. L'amore non si vede, si incontra.</p></article>
+      <article class="bcard"><figure><img src="media/chi-sono-al-lavoro.jpg" alt="Antonio Saracino al lavoro" loading="lazy"></figure><small>Coaching, PNL</small><h3>Comunicazione positiva</h3><p>Accompagno imprenditori, sales team e founder a comunicare meglio, con PNL applicata e storytelling.</p></article>
+    </div>
+  </section>
+
+  <section class="sec contact" id="parliamone" aria-label="Contatti">
+    <span class="label">Parliamone</span>
+    <h2 class="big split-lines">Hai un brand, una città, <em>una stagione che vale.</em></h2>
+    <p class="body">Se stai pianificando una campagna OOH importante, vuoi capire come funzionano i formati immersivi della Metro M5 o ti interessa il progetto Dubai, scrivimi. Rispondo personalmente entro 48 ore.</p>
+    <a class="btn mag" href="mailto:info@antoniosaracino.com"><span>Scrivimi</span><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M7.5 2.5 12 7l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+    <a class="mail" href="mailto:info@antoniosaracino.com">info@antoniosaracino.com</a>
+  </section>
+
+  <footer class="ft">
+    <div><b>EB Vision srl</b>Everbright Holding<br>Milano, Via Castel Morrone 2</div>
+    <div><b>Contatti</b><a href="mailto:info@antoniosaracino.com">info@antoniosaracino.com</a></div>
+    <div><b>Milano</b><span class="clock">--:--</span></div>
+    <div><b>Concept</b>Proposta di restyling di Luca Salvemini</div>
+  </footer>
+</main>
+
+<div class="peek" aria-hidden="true"><img src="media/m5-train-tunnel.jpg" alt=""><img src="media/m5-garibaldi.jpg" alt=""><img src="media/dubai-station.jpg" alt=""><img src="media/hero-m5-foliage.jpg" alt=""></div>
+<div class="badge">Concept di restyling, non è il sito ufficiale</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module" src="train.js"></script>
+<script type="module" src="plaster.js"></script>
+<script type="module" src="main.js"></script>
+</body>
+</html>
